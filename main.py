@@ -35,6 +35,11 @@ def main() -> int:
         pass
     with open(OUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(WORD)
+    # Verify the write landed exactly as intended: one word, 1-280 chars.
+    with open(OUT_PATH, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != WORD or not (1 <= len(written) <= 280) or not written.strip():
+        raise SystemExit(f"verification failed: entry.txt holds {written!r}")
     return 0
 
 
